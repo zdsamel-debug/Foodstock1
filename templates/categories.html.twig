@@ -1,0 +1,9 @@
+{% extends "base.html.twig" %}
+{% block body %}
+<form method="post" class="input-group mb-3">
+    <input type="hidden" name="_token" value="{{ csrf_token('form') }}">
+    <input class="form-control" name="libelle" placeholder="Frais, Sec, Surgelé..." required>
+    <button class="btn btn-success">Ajouter</button>
+</form>
+<ul class="list-group">{% for c in categories %}<li class="list-group-item">{{ c.libelle }}</li>{% endfor %}</ul>
+{% endblock %}

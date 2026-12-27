@@ -1,0 +1,18 @@
+{% extends "base.html.twig" %}
+{% block body %}
+<form method="post" class="mb-4" action="{{ path('app_fournisseurs') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('form') }}">
+    <input type="hidden" name="id" value="{{ edit ? edit.id }}">
+    <input class="form-control mb-2" name="nomEntreprise" placeholder="Entreprise" value="{{ edit ? edit.nomEntreprise }}" required>
+    <input class="form-control mb-2" type="email" name="contactEmail" placeholder="Email" value="{{ edit ? edit.contactEmail }}" required>
+    <input class="form-control mb-2" name="telephone" placeholder="Téléphone" value="{{ edit ? edit.telephone }}" required>
+    <input class="form-control mb-2" name="adresse" placeholder="Adresse" value="{{ edit ? edit.adresse }}" required>
+    <button class="btn btn-success">Enregistrer</button>
+</form>
+<table class="table">
+    {% for f in fournisseurs %}
+    <tr><td>{{ f.nomEntreprise }}</td><td>{{ f.contactEmail }}</td><td>{{ f.telephone }}</td><td>{{ f.adresse }}</td>
+        <td><a href="?id={{ f.id }}">Modifier</a></td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

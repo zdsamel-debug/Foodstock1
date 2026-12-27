@@ -1,0 +1,18 @@
+{% extends "base.html.twig" %}
+{% block body %}
+<h3>Produit</h3>
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+<form method="post">
+    <input type="hidden" name="_token" value="{{ csrf_token('form') }}">
+    <label>Nom</label><input class="form-control mb-2" name="nom" value="{{ p.id ? p.nom }}" required>
+    <label>Date de production</label><input class="form-control mb-2" type="date" name="dateProduction" value="{{ p.id ? p.dateProduction|date('Y-m-d') }}" required>
+    <label>Date d'expiration</label><input class="form-control mb-2" type="date" name="dateExpiration" value="{{ p.id ? p.dateExpiration|date('Y-m-d') }}" required>
+    <label>Catégorie</label><select class="form-select mb-2" name="categorie" required>
+        {% for c in categories %}<option value="{{ c.id }}" {{ p.id and p.categorie.id == c.id ? 'selected' }}>{{ c.libelle }}</option>{% endfor %}
+    </select>
+    <label>Fournisseur</label><select class="form-select mb-3" name="fournisseur" required>
+        {% for f in fournisseurs %}<option value="{{ f.id }}" {{ p.id and p.fournisseur.id == f.id ? 'selected' }}>{{ f.nomEntreprise }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-success">Valider</button>
+</form>
+{% endblock %}

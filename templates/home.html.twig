@@ -1,0 +1,41 @@
+{% extends "base.html.twig" %}
+{% block body %}
+<form class="row g-2 mb-3">
+    <div class="col-md-4"><input class="form-control" name="nom" placeholder="Nom" value="{{ app.request.query.get('nom') }}"></div>
+    <div class="col-md-3"><select class="form-select" name="categorie">
+        <option value="">Toutes catégories</option>
+        {% for c in categories %}<option value="{{ c.id }}" {{ app.request.query.get('categorie') == c.id ? 'selected' }}>{{ c.libelle }}</option>{% endfor %}
+    </select></div>
+    <div class="col-md-3"><select class="form-select" name="fournisseur">
+        <option value="">Tous fournisseurs</option>
+        {% for f in fournisseurs %}<option value="{{ f.id }}" {{ app.request.query.get('fournisseur') == f.id ? 'selected' }}>{{ f.nomEntreprise }}</option>{% endfor %}
+    </select></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Filtrer</button></div>
+</form>
+<div class="table-responsive"><table class="table">
+    <tr><th>Nom</th><th>Catégorie</th><th>Fournisseur</th><th>Production</th><th>Expiration</th><th>État</th><th></th></tr>
+    {% set auj = 'today'|date('Y-m-d') %}
+    {% set limite = '+7 days'|date('Y-m-d') %}
+    {% for p in produits %}
+        {% set d = p.dateExpiration|date('Y-m-d') %}
+        {% if d < auj %}{% set coul = 'danger' %}{% set etat = 'Périmé - à retirer' %}
+        {% elseif d <= limite %}{% set coul = 'warning' %}{% set etat = 'Expiration proche' %}
+        {% else %}{% set coul = 'success' %}{% set etat = 'Conforme' %}{% endif %}
+        <tr class="table-{{ coul }}">
+            <td>{{ p.nom }}</td><td>{{ p.categorie.libelle }}</td><td>{{ p.fournisseur.nomEntreprise }}</td>
+            <td>{{ p.dateProduction|date('d/m/Y') }}</td><td>{{ p.dateExpiration|date('d/m/Y') }}</td><td>{{ etat }}</td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-secondary" href="{{ path('app_modifier', {id: p.id}) }}">Modifier</a>
+                {% if is_granted('ROLE_ADMIN') %}
+                <form class="d-inline" method="post" action="{{ path('app_supprimer', {id: p.id}) }}" onsubmit="return confirm('Supprimer ?')">
+                    <input type="hidden" name="_token" value="{{ csrf_token('form') }}">
+                    <button class="btn btn-sm btn-danger">Supprimer</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="7">Aucun produit.</td></tr>
+    {% endfor %}
+</table></div>
+{% endblock %}
