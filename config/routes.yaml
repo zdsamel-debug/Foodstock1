@@ -4,3 +4,5 @@ app_modifier:     { path: '/modifier/{id}', controller: 'App\Controller\Controll
 app_supprimer:    { path: '/supprimer/{id}', controller: 'App\Controller\Controller::supprimer', methods: POST }
 app_fournisseurs: { path: /fournisseurs, controller: 'App\Controller\Controller::fournisseurs' }
 app_categories:   { path: /categories, controller: 'App\Controller\Controller::categories' }
+app_login:        { path: /login, controller: 'App\Controller\Controller::login' }
+app_logout:       { path: /logout }

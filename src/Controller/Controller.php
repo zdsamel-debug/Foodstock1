@@ -88,6 +88,14 @@ class Controller extends AbstractController
         return $this->render('categories.html.twig', $this->listes());
     }
 
+    public function login(\Symfony\Component\Security\Http\Authentication\AuthenticationUtils $auth): Response
+    {
+        return $this->render('login.html.twig', [
+            'dernier' => $auth->getLastUsername(),
+            'erreur' => $auth->getLastAuthenticationError(),
+        ]);
+    }
+
     private function listes(): array
     {
         return [
